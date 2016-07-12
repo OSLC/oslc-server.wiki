@@ -68,3 +68,18 @@ A default OSLC resource preview can be done generically through the oslc-service
 Providing default resource previews through oslc-service will require access to the adapter's specific domain vocabulary and shape constraints as these provide metadata necessary to support reflective creation of the small and large resource dialogs. The adapter service may however need to be involved if the icon representing the resource depends on the state of the resource as only the adapter could know that information.
 
 ## 8. Delegated Dialogs
+Similar to resource preview, oslc-service can utilize domain vocabulary and shape information to generate default selection and creation delegated dialogs on adapter resources. If this is not sufficient, or the adapter service wishes to provide more specific or customized dialogs for different resources, then it will have to have the delegated dialog URI requests routed to itself and construct the dialogs itself.
+
+## 9. CRUD Operations
+
+The adapter service will need to be responsible for handling all CRUD (http POST, GET, PUT, DELETE) operations on the resources it provides. This includes getting individual resources or sets of resources through GET on the resource containers. 
+
+POST operations are used to create resources in an LDPC. The entity request body should be the Turtle or JSON-LD representation of the resource to be created, often provided by the content of a creation dialog. The service implementation is responsible for mapping the content of the entity request body to the corresponding representation in the adapted data source, and to use the data source provider's specific API to create the actual data resource.
+
+GET operations can be applied to resource containers (LDPC) or resources adapted from the data source. The adapter service is responsible for translating the request URI into a data source specific id (or primary key), and using the data source API to access the resource. It then converts the resource from the data source format to the corresponding OSLC domain resource, and constructs the entity response body based on the HTTP Accept header. Turtle and JSON-LD content types are required, RDF/XML, XML and HTML are optional but desirable. 
+
+PUT operations can be used to update data source elements. The adapter service is responsible for reading the Turtle or JSON-LD entity request body and constructing the corresponding data source element based on the designed OSLC domain to data source mapping. The service then uses data source specific APIs to update the resource.
+
+## 10. Query
+
+The adapter service may choose to support OSLC query by including a value for the oslc:queryBase property in the Service data. This is the base URI that queries are executed against. It is very often the same as the LDPC URI used for the creation factory oslc:creation property. Utility modules can be used to parse the OSLC queries, but the service adapter must be responsible for converting the OSLC query into one that can be executed by the adapted data source, and to convert the result into the [specification for the query result](http://open-services.net/bin/view/Main/OSLCCoreSpecRDFXMLExamples#Specifying_the_shape_of_a_query).
