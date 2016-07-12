@@ -60,3 +60,11 @@ For example, the iot-service will need to provide the ServiceProviderCatalog and
 Clients will need to be able to connect to the iot-server, and in the future, the iot-server may need to be a client that connects to other OSLC servers. There is a fair amount of variability in how to authenticate client to server and server to server connections. The simplest approach is to use JavaEE FORM based authentication over https for client to server connections, and OAuth for server to server connections. 
 
 For example, the iot-server will need to support OAuth to create connections with any of the CLM servers. Depending on the versions of the CLM servers the iot-server needs to interact with, it may have to implement OAuth 1.0a and/or Open ID Connect. There may be Express middleware components that can be used to support the required connection. For example, see [How To Use Twitter OAuth with node-oauth in your Node.js / Express Application](http://codetheory.in/how-to-use-twitter-oauth-with-node-oauth-in-your-node-js-express-application/) 
+
+## 7. Provide Resource Previews
+
+A default OSLC resource preview can be done generically through the oslc-service. Default previews would have fixed icons and labels that would be provided by doing a GET on the resource to provide the required information. 
+
+Providing default resource previews through oslc-service will require access to the adapter's specific domain vocabulary and shape constraints as these provide metadata necessary to support reflective creation of the small and large resource dialogs. The adapter service may however need to be involved if the icon representing the resource depends on the state of the resource as only the adapter could know that information.
+
+## 8. Delegated Dialogs
