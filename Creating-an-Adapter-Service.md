@@ -42,10 +42,21 @@ For example, the RM specification defines the Requirement class and properties s
 
 ## 4. Choose the Containers
 
-OSLC resources are usually organized into containers. For the Rational CLM tools, the top-level container for resources is the Jazz Project Area. CLM 6.0.3 introduces Fine Grained Components that provide more granular resource containers which can be the using for access control and configuration management. Implementations may provide other containers such as collections of folders.
+OSLC resources are usually organized into containers. These containers are represented by LDP Containers (LDPC) of LDP Resources (LDPR), typically LDP RDF Source (LDP-RS) resources. For the Rational CLM tools, the top-level container for resources is the Jazz Project Area. CLM 6.0.3 introduces Fine Grained Components that provide more granular resource containers which can be the using for access control and configuration management. Implementations may provide other containers such as collections of folders.
 
-Different resource containers in a server/tool could potentially support different OSLC services. The OSLC 2.0 concept of Service Provider corresponds to a container of resources that can be created, selected, previewed, linked to, etc. Each resource in the container has one or more Service entry in the discovery RDF/XML files that indicates what can be done on what domain resources - delegated UI for create, selection, preview, query, etc.
+Different resource containers in a server/tool could potentially support different OSLC services. The OSLC concept of Service Provider corresponds to an LDPC of resources that can be created, selected, previewed, linked to, etc. Each resource in the container has one or more Service entries in the OSLC discovery resources that indicates what can be done on what domain resources - delegated UI for create, selection, preview, query, etc.
 
 The IoT service for example may wish to expose a hierarchy of containers used to organize IoT resources.
 
+## 5. Define the OSLC services
 
+Now that the resource containers, vocabulary terms and constraints have been defined, possibly as extensions to existing OSLC domains, the services provided by the OSLC server can be defined. These services are defined using the OSLC ServiceProviderCatalog, ServiceProvider and Service LDPC resources. 
+![OSLC Service Provider concepts and relationships](https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/images/CoreDiscoveryUML.png)
+
+For example, the iot-service will need to provide the ServiceProviderCatalog and ServiceProvider resources on GET requests for OSLC discovery resources (the Services are inlined in the ServiceProvider resource based on the OSLC Core constraints). These could be at least partially statically constructed and returned as JSON-LD documents or they may be dynamically constructed based on what is available from the IoT platform through its specific API.
+
+## 6. Manage Authentication to Connect the Servers
+
+Clients will need to be able to connect to the iot-server, and in the future, the iot-server may need to be a client that connects to other OSLC servers. There is a fair amount of variability in how to authenticate client to server and server to server connections. The simplest approach is to use JavaEE FORM based authentication over https for client to server connections, and OAuth for server to server connections. 
+
+For example, the iot-server will need to support OAuth to create connections with any of the CLM servers. Depending on the versions of the CLM servers the iot-server needs to interact with, it may have to implement OAuth 1.0a and/or Open ID Connect. There may be Express middleware components that can be used to support the required connection. For example, see [How To Use Twitter OAuth with node-oauth in your Node.js / Express Application](http://codetheory.in/how-to-use-twitter-oauth-with-node-oauth-in-your-node-js-express-application/) 
