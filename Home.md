@@ -16,3 +16,7 @@ oslc-server, like all the OSLC4JS projects is Open Source software using the Apa
 - [Track & Plan](https://hub.jazz.net/project/jamsden/oslc-server/track) IBM DevOps Services Track & Plan: used for project planning and issue management
 - [oslc-server Bluemix App](https://console.ng.bluemix.net/?direct=classic/#/resources/appGuid=08af38ec-37f9-4138-9fb6-3775bb56f27e&orgGuid=c4aaef36-b968-446f-9e72-d26046d28c9a&spaceGuid=b07e4db6-9a60-4423-b233-873e6e443fd6) A deployed instance of the app for experimental use
 - [application route](http://oslc-server.mybluemix.net/) The root URI for the server, point your REST client here
+
+## [Creating an Adapter Service]
+
+The oslc-server is intended to be a generic OSLC server that uses the oslc-service configured to support some number of OSLC domain resources with default support for resource creation factories, resource preview, selection and creation delegated dialogs, and OSLC query. However there are many instances where we would like to create an adapter that provides existing data sources as OSLC resources. This section provides an overview for how to create such an adapter, describing a specific example scenario and adapter for accessing IoT resources through OSLC.
