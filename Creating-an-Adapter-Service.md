@@ -30,3 +30,22 @@ In the rest of this page we'll assume the adapter approach. This has the advanta
 
 In the case of the iot-server, the oslc-service and ldp-services may only provide some reusable capabilities such as OSLC and LDP header management, entity representations in different content types, generic resource preview and delegated dialogs, etc. It is likely the iot-server will not actually store any resources itself, but will get them all from the IoT platform through the iot-service adapter.
 
+## 3. Map OSLC domain to data source domain
+
+In order to provide OSLC capabilities on IoT platform resources, we have to determine what resources should be exposed as OSLC resources, and how they will be represented using RDF. OSLC defines a number of domains including [Requirements Management](http://open-services.net/bin/view/Main/RmSpecificationV2) (RM), [Architecture Management](http://open-services.net/wiki/architecture-management/OSLC-Architecture-Management-Specification-Version-2.0/) (AM), [Change](https://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/change-mgt/change-mgt.html) and [Configuration Management](http://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/config-mgt/oslc-config-mgt.html) (CCM), [Quality Management](http://open-services.net/bin/view/Main/QmSpecificationV2) (QM), etc. Each of these domains is described using an OWL ontology that defines the domain vocabulary terms, including RDFS classes, data and object properties. The OSLC domains also define a set of constraints using [OSLC Resource Shapes](https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/resource-shape.html) that constrain the otherwise open vocabularies for use in life-cycle management applications. These constraints can be used to determine what properties must be provided on resource creation, what properties can be updated, and can be used to automatically construct resource preview and delegated dialogs.
+
+It would be easy enough to define a new OSLC domain for IoT devices and other dev and runtime platform resources by creating the vocabulary terms OWL ontology and resource shape constraints. But care should be taken in defining new OSLC vocabularies because once a vocabulary has been created, implemented and integrated with other domains, it becomes hard to change. Also, existing tools that might want to integrate with the new domain would have to be updated to understand the now domain vocabulary, and use the new properties to create links.
+
+OSLC recognizes the difficulty of updating existing tools in order to use new domains, and purposefully defined the existing OSLC domains to be simple, minimal, and provide basis for integration while leaving flexibility for implementations to provide their own extensions in a standard way. One way to limit the changes to existing OSLC applications in order to link to OSLC resources in new data sources is to map the data sources to existing OSLC domain vocabularies or extensions to those vocabularies. This allows existing applications supporting standard domains to be able to link to the now domain resources using known element types with known properties.
+
+For example, the RM specification defines the Requirement class and properties such as oslc_rm:implementedBy or oslc_rm:satisfiedBy. These properties could be used to link requirements to Architecture Management Resources (ARM). IoT devices could be represented as subtypes of Architecture Management Resource. Then RDNG could link to IoT resources without change.
+
+## 4. Choose the Containers
+
+OSLC resources are usually organized into containers. For the Rational CLM tools, the top-level container for resources is the Jazz Project Area. CLM 6.0.3 introduces Fine Grained Components that provide more granular resource containers which can be the using for access control and configuration management. Implementations may provide other containers such as collections of folders.
+
+Different resource containers in a server/tool could potentially support different OSLC services. The OSLC 2.0 concept of Service Provider corresponds to a container of resources that can be created, selected, previewed, linked to, etc. Each resource in the container has one or more Service entry in the discovery RDF/XML files that indicates what can be done on what domain resources - delegated UI for create, selection, preview, query, etc.
+
+The IoT service for example may wish to expose a hierarchy of containers used to organize IoT resources.
+
+
