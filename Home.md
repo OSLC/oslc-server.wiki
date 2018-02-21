@@ -13,7 +13,7 @@ oslc-server is deployed as an IBM Bluemix app so that it is readily available fo
 oslc-server, like all the OSLC4JS projects is Open Source software using the Apache v2 license. 
 - [OSLC/oslc-server](https://github.com/OSLC/oslc-server) GitHub Project: provides source code management
 - [Wiki](https://github.com/OSLC/oslc-server/wiki) This Wiki: provides project design and detailed documentation
-- [Track & Plan](https://hub.jazz.net/project/jamsden/oslc-server/track) IBM DevOps Services Track & Plan: used for project planning and issue management
+- [Issues](https://github.com/OSLC/oslc-server/issues): used for project and issue management
 - [oslc-server Bluemix App](https://console.ng.bluemix.net/?direct=classic/#/resources/appGuid=08af38ec-37f9-4138-9fb6-3775bb56f27e&orgGuid=c4aaef36-b968-446f-9e72-d26046d28c9a&spaceGuid=b07e4db6-9a60-4423-b233-873e6e443fd6) A deployed instance of the app for experimental use
 - [application route](http://oslc-server.mybluemix.net/) The root URI for the server, point your REST client here
 
